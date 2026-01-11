@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Saddam Hussein al-Majid</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+button {
+    font-size: 20px;
+    color: rgb(255, 0, 0);
+    background-color: white;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background-color: rgb(234, 255, 0);
+    transform: translateY(-5px) scale(1.1);
+    transition: all 0.3s ease;
+}
+
+.vote-box {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.popup {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: black;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    display: none;
+    transform: scale(0.6);
+    transition: all 0.4s ease;
+}
+
+@keyframes ripple {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(8); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="logo animated-text">HESTIM</h1>
+    <nav>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+<div class="hero-left">
+    <h2 class="animated-text">Saddam Hussein<br>al-Majid</h2>
+
+    <p>
+        Figure politique majeure de l’Irak au XXe siècle, Saddam Hussein a marqué
+        l’histoire du Moyen-Orient par son pouvoir et son influence.
+    </p>
+</div>
+
+<div class="hero-right">
+    <img src="images/portrait.jpg" alt="Saddam Hussein" class="animated-image">
+
+    <div class="vote-box">
+      <p>Do you respect him?</p>
+      <button onclick="vote()">U respect him</button>
+      <button onclick="vote()">U dont respect him</button>
+    </div>
+</div>
+
+</section>
+
+<div id="thanksPopup" class="popup">Ty for ur vote ❤️</div>
+
+<section id="about" class="content">
+
+<div class="card">
+    <h3>Early Life</h3>
+    <p>Né en 1937, Saddam Hussein a grandi dans un environnement difficile.</p>
+</div>
+
+<div class="card">
+    <h3>Political Power</h3>
+    <p>Il devient président de l’Irak et exerce un pouvoir fort et centralisé.</p>
+</div>
+
+<div class="card">
+    <h3>Major Conflicts</h3>
+    <p>Son règne est marqué par plusieurs conflits majeurs.</p>
+</div>
+
+<div class="card">
+    <h3>Legacy</h3>
+    <p>Son héritage reste complexe et controversé.</p>
+</div>
+
+</section>
+
+<footer>
+<span>BY ABDELGHAFOUR YAOUMI</span>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+document.body.style.opacity = 0;
+setTimeout(() => {
+  document.body.style.transition = "opacity 1.2s ease";
+  document.body.style.opacity = 1;
+}, 100);
+
+document.querySelectorAll('.animated-text').forEach(el => {
+  const text = el.innerText;
+  el.innerText = "";
+  let i = 0;
+
+  const typing = setInterval(() => {
+    if (i < text.length) {
+      el.innerText += text[i];
+      i++;
+    } else clearInterval(typing);
+  }, 50);
+});
+
+document.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", e => {
+    const ripple = document.createElement("span");
+    const rect = btn.getBoundingClientRect();
+    ripple.style.left = `${e.clientX - rect.left}px`;
+    ripple.style.top = `${e.clientY - rect.top}px`;
+    ripple.style.position = "absolute";
+    ripple.style.width = ripple.style.height = "20px";
+    ripple.style.background = "rgba(255,255,255,0.6)";
+    ripple.style.borderRadius = "50%";
+    ripple.style.transform = "translate(-50%, -50%)";
+    ripple.style.animation = "ripple 0.6s linear";
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+document.addEventListener("mousemove", e => {
+  document.querySelectorAll(".animated-image").forEach(img => {
+    const x = (window.innerWidth / 2 - e.clientX) / 40;
+    const y = (window.innerHeight / 2 - e.clientY) / 40;
+    img.style.transform = `translate(${x}px, ${y}px)`;
+  });
+});
+
+});
+
+function vote() {
+const popup = document.getElementById("thanksPopup");
+popup.style.display = "block";
+popup.style.opacity = "1";
+popup.style.transform = "scale(1)";
+
+setTimeout(() => {
+  popup.style.opacity = "0";
+  popup.style.transform = "scale(0.6)";
+}, 1800);
+
+setTimeout(() => popup.style.display = "none", 2300);
+}
+</script>
+
+</body>
+</html>
